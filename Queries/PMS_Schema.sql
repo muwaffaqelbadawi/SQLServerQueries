@@ -1,0 +1,1244 @@
+USE [master]
+GO
+/****** Object:  Database [PMS_Dev]    Script Date: 5/7/2026 7:41:41 PM ******/
+CREATE DATABASE [PMS_Dev]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'PMS_Dev', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\PMS_Dev.mdf' , SIZE = 73728KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'PMS_Dev_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL17.SQLEXPRESS\MSSQL\DATA\PMS_Dev_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [PMS_Dev] SET COMPATIBILITY_LEVEL = 170
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [PMS_Dev].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [PMS_Dev] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET AUTO_CLOSE ON 
+GO
+ALTER DATABASE [PMS_Dev] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [PMS_Dev] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [PMS_Dev] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [PMS_Dev] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [PMS_Dev] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [PMS_Dev] SET  MULTI_USER 
+GO
+ALTER DATABASE [PMS_Dev] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [PMS_Dev] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [PMS_Dev] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [PMS_Dev] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [PMS_Dev] SET OPTIMIZED_LOCKING = OFF 
+GO
+ALTER DATABASE [PMS_Dev] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [PMS_Dev] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [PMS_Dev] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [PMS_Dev]
+GO
+/****** Object:  Table [dbo].[Branches]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Branches](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[BranchCode] [nvarchar](20) NOT NULL,
+	[BranchName] [nvarchar](150) NOT NULL,
+	[City] [nvarchar](100) NOT NULL,
+	[Country] [nvarchar](100) NOT NULL,
+	[Address] [nvarchar](250) NULL,
+	[Phone] [nvarchar](30) NULL,
+	[Email] [nvarchar](150) NULL,
+	[IsHeadOffice] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+	[IsActive] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[BranchCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Cities]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Cities](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[CityCode] [nvarchar](20) NOT NULL,
+	[CityName] [nvarchar](100) NOT NULL,
+	[CountryId] [int] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+	[IsActive] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[CityCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Companies]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Companies](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[CompanyCode] [nvarchar](20) NOT NULL,
+	[CompanyName] [nvarchar](200) NOT NULL,
+	[LegalName] [nvarchar](250) NULL,
+	[CountryId] [int] NULL,
+	[CityId] [int] NULL,
+	[CompanyAddress] [nvarchar](300) NULL,
+	[Phone] [nvarchar](30) NULL,
+	[Email] [nvarchar](150) NULL,
+	[Website] [nvarchar](200) NULL,
+	[TaxNumber] [nvarchar](50) NULL,
+	[CreatedAt] [datetime2](2) NOT NULL,
+	[CreatedBy] [uniqueidentifier] NULL,
+	[ModifiedAt] [datetime2](2) NULL,
+	[ModifiedBy] [uniqueidentifier] NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+	[IsDeleted] [bit] NOT NULL,
+	[DeletedAt] [datetime2](2) NULL,
+	[DeletedBy] [uniqueidentifier] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[CompanyCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Countries]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Countries](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[CountryCode] [char](20) NOT NULL,
+	[CountryName] [nvarchar](100) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+ CONSTRAINT [PK__Countrie__3214EC07316DB093] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__Countrie__5D9B0D2CB3FF8CD0] UNIQUE NONCLUSTERED 
+(
+	[CountryCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Departments]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Departments](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[DepartmentCode] [nvarchar](20) NOT NULL,
+	[DepartmentName] [nvarchar](200) NOT NULL,
+	[IsActive] [bit] NULL,
+	[SortOrder] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Employees]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Employees](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[EmployeeCode] [nvarchar](250) NOT NULL,
+	[EmployeeNumber] [nvarchar](100) NOT NULL,
+	[FullArName] [nvarchar](250) NULL,
+	[FullEnName] [nvarchar](250) NULL,
+	[DepartmentId] [int] NULL,
+	[BranchId] [int] NULL,
+	[SectorId] [int] NULL,
+	[PositionId] [int] NULL,
+	[ProfessionId] [int] NULL,
+	[CompanyId] [int] NULL,
+	[Email] [nvarchar](150) NULL,
+	[Phone] [nvarchar](20) NULL,
+	[IsActive] [bit] NOT NULL,
+	[IsLocked] [bit] NOT NULL,
+	[IsDeleted] [bit] NOT NULL,
+ CONSTRAINT [PK__Employee__Id] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ImpactLevels]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ImpactLevels](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[LevelName] [nvarchar](200) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[IssueAssignments]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[IssueAssignments](
+	[IssueId] [int] NOT NULL,
+	[EmployeeId] [int] NOT NULL,
+ CONSTRAINT [PK_IssueAssignments] PRIMARY KEY CLUSTERED 
+(
+	[IssueId] ASC,
+	[EmployeeId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[IssuePriorities]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[IssuePriorities](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[PriorityCode] [nvarchar](100) NOT NULL,
+	[PriorityName] [nvarchar](100) NOT NULL,
+	[IsDeleted] [bit] NOT NULL,
+	[SortOrder] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[PriorityName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[PriorityCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Issues]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Issues](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[Title] [nvarchar](200) NULL,
+	[Description] [nvarchar](max) NULL,
+	[TypeId] [int] NULL,
+	[StatusId] [int] NOT NULL,
+	[PeriorityId] [int] NULL,
+	[Content] [nvarchar](max) NULL,
+	[CreatedById] [uniqueidentifier] NOT NULL,
+	[CreatedAt] [datetime2](3) NOT NULL,
+	[ModifiedById] [uniqueidentifier] NULL,
+	[ModifiedAt] [datetime2](3) NULL,
+	[DeletedById] [uniqueidentifier] NULL,
+	[DeletedAt] [datetime2](3) NULL,
+	[IsDeleted] [bit] NOT NULL,
+ CONSTRAINT [PK__Issues__3214EC0761B24124] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[IssueStatuses]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[IssueStatuses](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[IssueCode] [nvarchar](100) NOT NULL,
+	[IssueName] [nvarchar](100) NOT NULL,
+	[IsDeleted] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+ CONSTRAINT [PK_IssueStatuses] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__IssueSta__1CF9DA766C626241] UNIQUE NONCLUSTERED 
+(
+	[IssueCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__IssueSta__6A057DAE4B6FC892] UNIQUE NONCLUSTERED 
+(
+	[IssueName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[IssueTypes]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[IssueTypes](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TypeCode] [nvarchar](100) NOT NULL,
+	[TypeName] [nvarchar](100) NOT NULL,
+	[IsDeleted] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+ CONSTRAINT [PK_IssueTypes] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__IssueTyp__3E1CDC7C2C39C8F3] UNIQUE NONCLUSTERED 
+(
+	[TypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__IssueTyp__D4E7DFA8786A0906] UNIQUE NONCLUSTERED 
+(
+	[TypeName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[MeetingParticipants]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[MeetingParticipants](
+	[MeetingId] [int] NOT NULL,
+	[EmployeeId] [int] NOT NULL,
+ CONSTRAINT [PK_MeetingParticipants_Id] PRIMARY KEY CLUSTERED 
+(
+	[MeetingId] ASC,
+	[EmployeeId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Meetings]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Meetings](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[Title] [nvarchar](200) NOT NULL,
+	[MitigationId] [int] NULL,
+	[LocationId] [int] NULL,
+	[MeetingDate] [date] NULL,
+	[StartTime] [datetime2](3) NULL,
+	[EndTime] [datetime2](3) NULL,
+	[Content] [nvarchar](max) NULL,
+	[Summary] [nvarchar](max) NULL,
+ CONSTRAINT [PK__Meetings__3214EC07636EB75B] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[MitigationActions]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[MitigationActions](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[RiskId] [int] NOT NULL,
+	[ActionName] [nvarchar](200) NULL,
+	[AssignedTo] [uniqueidentifier] NOT NULL,
+	[DueDate] [date] NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Modules]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Modules](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ItemUrl] [nvarchar](200) NULL,
+	[ModuleName] [nvarchar](250) NOT NULL,
+	[ArabicName] [nvarchar](250) NOT NULL,
+	[EnglishName] [nvarchar](250) NOT NULL,
+	[ParentId] [int] NOT NULL,
+	[SortOrder] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[NoteGroups]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[NoteGroups](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[NoteGrouplCode] [nvarchar](200) NOT NULL,
+	[NoteGrouplName] [nvarchar](200) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[NoteGrouplCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[NoteGrouplName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Notes]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Notes](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Title] [nvarchar](200) NULL,
+	[Content] [nvarchar](max) NULL,
+	[GroupId] [int] NULL,
+	[CreatedById] [uniqueidentifier] NOT NULL,
+	[CreatedAt] [datetime2](3) NOT NULL,
+	[ModifiedById] [uniqueidentifier] NULL,
+	[ModifiedAt] [datetime2](7) NULL,
+	[DeletedById] [uniqueidentifier] NULL,
+	[DeletedAt] [datetime2](7) NULL,
+ CONSTRAINT [PK__Notes__3214EC07EB87423F] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Notifications]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Notifications](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[UserId] [uniqueidentifier] NOT NULL,
+	[Title] [nvarchar](200) NOT NULL,
+	[Message] [nvarchar](1000) NOT NULL,
+	[NotificationTypeId] [int] NOT NULL,
+	[RelatedEntityId] [bigint] NULL,
+	[RelatedEntityType] [nvarchar](50) NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[CreatedByUserId] [uniqueidentifier] NULL,
+	[IsRead] [bit] NOT NULL,
+	[IsDeleted] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[NotificationTypes]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[NotificationTypes](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[NotificationCode] [nvarchar](50) NOT NULL,
+	[NotificationName] [nvarchar](100) NOT NULL,
+	[SortOrder] [int] NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[NotificationCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[NotificationName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Permissions]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Permissions](
+	[Id] [uniqueidentifier] NOT NULL,
+	[PermissionModuleId] [uniqueidentifier] NULL,
+	[PermissionName] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[PermissionName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Positions]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Positions](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[PositionCode] [nvarchar](50) NOT NULL,
+	[PositionName] [nvarchar](200) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Professions]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Professions](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ProfessionCode] [nvarchar](200) NOT NULL,
+	[ProfessionName] [nvarchar](200) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProjectMembers]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProjectMembers](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[EmployeeId] [int] NOT NULL,
+	[RoleId] [uniqueidentifier] NOT NULL,
+ CONSTRAINT [PK__ProjectM__3214EC07FAC1B987] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProjectRoles]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProjectRoles](
+	[Id] [int] NOT NULL,
+	[RoleName] [nvarchar](100) NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Projects]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Projects](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectName] [nvarchar](max) NULL,
+	[ProjectStatusHistoryId] [int] NOT NULL,
+	[StartDate] [datetime2](7) NOT NULL,
+	[EndDate] [datetime2](7) NOT NULL,
+	[CreatedById] [uniqueidentifier] NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProjectStatuses]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProjectStatuses](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NULL,
+	[StartAt] [datetime2](7) NOT NULL,
+	[ActionTypeId] [int] NULL,
+	[WeekNumber] [int] NOT NULL,
+	[CreatedById] [uniqueidentifier] NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Requirements]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Requirements](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[RequirementTitle] [nvarchar](200) NULL,
+	[RequirementDescription] [nvarchar](max) NULL,
+	[PriorityId] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RiskImpactLevels]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RiskImpactLevels](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ImpactLevelCode] [nvarchar](200) NOT NULL,
+	[ImpactLevelName] [nvarchar](200) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[ImpactLevelCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[ImpactLevelName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Risks]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Risks](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[Title] [nvarchar](200) NULL,
+	[RiskDescription] [nvarchar](max) NULL,
+	[ImpactLevelId] [int] NOT NULL,
+	[Probability] [decimal](5, 2) NOT NULL,
+	[MitigationActionId] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RolePermissions]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RolePermissions](
+	[RoleId] [uniqueidentifier] NOT NULL,
+	[ModuleId] [int] NOT NULL,
+	[PermissionId] [uniqueidentifier] NOT NULL,
+ CONSTRAINT [Id] PRIMARY KEY CLUSTERED 
+(
+	[RoleId] ASC,
+	[ModuleId] ASC,
+	[PermissionId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Roles]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Roles](
+	[Id] [uniqueidentifier] NOT NULL,
+	[RoleCode] [nvarchar](50) NULL,
+	[RoleName] [nvarchar](50) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+ CONSTRAINT [PK_Roles] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__Roles__8A2B61608CCF539D] UNIQUE NONCLUSTERED 
+(
+	[RoleName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__Roles__D62CB59C246A3A93] UNIQUE NONCLUSTERED 
+(
+	[RoleCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Sectors]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Sectors](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[SectorCode] [nvarchar](50) NOT NULL,
+	[SectorName] [nvarchar](200) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Sponsors]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Sponsors](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[SponsorCode] [nvarchar](50) NOT NULL,
+	[SponsorName] [nvarchar](200) NOT NULL,
+	[IsActive] [bit] NOT NULL,
+	[SortOrder] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[TaskAssignments]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[TaskAssignments](
+	[TaskId] [int] NOT NULL,
+	[EmployeeId] [int] NOT NULL,
+ CONSTRAINT [PK_TaskAssignment] PRIMARY KEY CLUSTERED 
+(
+	[TaskId] ASC,
+	[EmployeeId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[TaskComponents]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[TaskComponents](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[TaskId] [int] NOT NULL,
+	[Content] [nvarchar](max) NULL,
+	[CreatedById] [uniqueidentifier] NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Tasks]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Tasks](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ProjectId] [int] NOT NULL,
+	[Title] [nvarchar](200) NULL,
+	[TaskDescription] [nvarchar](200) NULL,
+	[StatusId] [int] NULL,
+	[PriorityId] [int] NOT NULL,
+	[StartDate] [datetime2](7) NOT NULL,
+	[DueDate] [date] NULL,
+	[CreatedById] [uniqueidentifier] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[UserNotifications]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[UserNotifications](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[NotificationId] [bigint] NOT NULL,
+	[UserId] [uniqueidentifier] NOT NULL,
+	[IsRead] [bit] NOT NULL,
+	[ReadAt] [datetime2](7) NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[UserRoles]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[UserRoles](
+	[UserId] [uniqueidentifier] NOT NULL,
+	[RoleId] [uniqueidentifier] NOT NULL,
+ CONSTRAINT [PK_UserRoles] PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC,
+	[RoleId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[Id] [uniqueidentifier] NOT NULL,
+	[EmployeeCode] [nvarchar](250) NOT NULL,
+	[EmployeeId] [int] NOT NULL,
+	[FullArName] [nvarchar](250) NULL,
+	[FullEnName] [nvarchar](250) NULL,
+	[Username] [nvarchar](250) NULL,
+	[NormalizedUserName] [nvarchar](250) NULL,
+	[Email] [nvarchar](250) NULL,
+	[NormalizedEmail] [nvarchar](250) NULL,
+	[ImageUrl] [nvarchar](250) NULL,
+	[PasswordHash] [nvarchar](max) NOT NULL,
+	[LastPasswordChangedAt] [datetime2](7) NULL,
+	[FailedLoginAttempts] [int] NOT NULL,
+	[LastLoginAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+	[IsLocked] [bit] NOT NULL,
+	[IsDeleted] [bit] NOT NULL,
+	[CreatedBy] [uniqueidentifier] NOT NULL,
+	[UpdatedBy] [uniqueidentifier] NOT NULL,
+	[CreatedAt] [datetime2](3) NOT NULL,
+	[UpdatedAt] [datetime2](3) NULL,
+	[LockoutEnd] [datetime2](3) NULL,
+	[RowVersion] [timestamp] NOT NULL,
+ CONSTRAINT [PK__Users__Id] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__Users__NormalizedEmail] UNIQUE NONCLUSTERED 
+(
+	[NormalizedEmail] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__Users__NormalizedUserName] UNIQUE NONCLUSTERED 
+(
+	[NormalizedUserName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[WorkExecutions]    Script Date: 5/7/2026 7:41:41 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[WorkExecutions](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Title] [nvarchar](200) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Branches] ADD  DEFAULT ((0)) FOR [IsHeadOffice]
+GO
+ALTER TABLE [dbo].[Branches] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Cities] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Companies] ADD  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Companies] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Companies] ADD  DEFAULT ((0)) FOR [IsDeleted]
+GO
+ALTER TABLE [dbo].[Countries] ADD  CONSTRAINT [DF__Countries__IsAct__6B79F03D]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Departments] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Employees] ADD  CONSTRAINT [DF__Employees__IsAct__5CD6CB2B]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Employees] ADD  CONSTRAINT [DF__Employees__IsLoc__5DCAEF64]  DEFAULT ((0)) FOR [IsLocked]
+GO
+ALTER TABLE [dbo].[Employees] ADD  CONSTRAINT [DF__Employees__IsDel__5EBF139D]  DEFAULT ((0)) FOR [IsDeleted]
+GO
+ALTER TABLE [dbo].[IssuePriorities] ADD  DEFAULT ((0)) FOR [SortOrder]
+GO
+ALTER TABLE [dbo].[Issues] ADD  CONSTRAINT [DF_Issues_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Issues] ADD  CONSTRAINT [DF_Issues_IsDeleted]  DEFAULT ((0)) FOR [IsDeleted]
+GO
+ALTER TABLE [dbo].[IssueStatuses] ADD  CONSTRAINT [DF__IssueStat__SortO__1C873BEC]  DEFAULT ((0)) FOR [SortOrder]
+GO
+ALTER TABLE [dbo].[IssueTypes] ADD  CONSTRAINT [DF__IssueType__SortO__18B6AB08]  DEFAULT ((0)) FOR [SortOrder]
+GO
+ALTER TABLE [dbo].[MitigationActions] ADD  CONSTRAINT [DF_MitigationActions_IsActive]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[MitigationActions] ADD  CONSTRAINT [DF_MitigationActions_SortOrder]  DEFAULT ((0)) FOR [SortOrder]
+GO
+ALTER TABLE [dbo].[Modules] ADD  DEFAULT ((0)) FOR [SortOrder]
+GO
+ALTER TABLE [dbo].[Notifications] ADD  DEFAULT (sysdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Notifications] ADD  DEFAULT ((0)) FOR [IsRead]
+GO
+ALTER TABLE [dbo].[Notifications] ADD  DEFAULT ((0)) FOR [IsDeleted]
+GO
+ALTER TABLE [dbo].[NotificationTypes] ADD  DEFAULT ((0)) FOR [SortOrder]
+GO
+ALTER TABLE [dbo].[NotificationTypes] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[NotificationTypes] ADD  DEFAULT (sysdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Permissions] ADD  DEFAULT (newsequentialid()) FOR [Id]
+GO
+ALTER TABLE [dbo].[Positions] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Professions] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Projects] ADD  CONSTRAINT [DF_Projects_Name]  DEFAULT ('New Project') FOR [ProjectName]
+GO
+ALTER TABLE [dbo].[Projects] ADD  CONSTRAINT [DF_Projects_CreatedAt]  DEFAULT (sysutcdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Roles] ADD  CONSTRAINT [DF__Roles__IsActive__6FE99F9F]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Sectors] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Sponsors] ADD  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[UserNotifications] ADD  DEFAULT ((0)) FOR [IsRead]
+GO
+ALTER TABLE [dbo].[UserNotifications] ADD  DEFAULT (sysdatetime()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF__Users__Id__6383C8BA]  DEFAULT (newsequentialid()) FOR [Id]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF__Users__LastPassw__6477ECF3]  DEFAULT (getutcdate()) FOR [LastPasswordChangedAt]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF__Users__FailedLog__656C112C]  DEFAULT ((0)) FOR [FailedLoginAttempts]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF__Users__IsActive__66603565]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF__Users__IsLocked__6754599E]  DEFAULT ((0)) FOR [IsLocked]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF__Users__IsDeleted__68487DD7]  DEFAULT ((0)) FOR [IsDeleted]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF__Users__CreatedAt__693CA210]  DEFAULT (getutcdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Cities]  WITH CHECK ADD  CONSTRAINT [FK_Cities_CountryId_Countries] FOREIGN KEY([CountryId])
+REFERENCES [dbo].[Countries] ([Id])
+GO
+ALTER TABLE [dbo].[Cities] CHECK CONSTRAINT [FK_Cities_CountryId_Countries]
+GO
+ALTER TABLE [dbo].[Employees]  WITH CHECK ADD  CONSTRAINT [FK_Employees_BranchId_Branches] FOREIGN KEY([BranchId])
+REFERENCES [dbo].[Branches] ([Id])
+GO
+ALTER TABLE [dbo].[Employees] CHECK CONSTRAINT [FK_Employees_BranchId_Branches]
+GO
+ALTER TABLE [dbo].[Employees]  WITH CHECK ADD  CONSTRAINT [FK_Employees_CompanyId_Companies] FOREIGN KEY([CompanyId])
+REFERENCES [dbo].[Companies] ([Id])
+GO
+ALTER TABLE [dbo].[Employees] CHECK CONSTRAINT [FK_Employees_CompanyId_Companies]
+GO
+ALTER TABLE [dbo].[Employees]  WITH CHECK ADD  CONSTRAINT [FK_Employees_DepartmentId_Departments] FOREIGN KEY([DepartmentId])
+REFERENCES [dbo].[Departments] ([Id])
+GO
+ALTER TABLE [dbo].[Employees] CHECK CONSTRAINT [FK_Employees_DepartmentId_Departments]
+GO
+ALTER TABLE [dbo].[Employees]  WITH CHECK ADD  CONSTRAINT [FK_Employees_EmployeesProfessionId_Professions] FOREIGN KEY([ProfessionId])
+REFERENCES [dbo].[Professions] ([Id])
+GO
+ALTER TABLE [dbo].[Employees] CHECK CONSTRAINT [FK_Employees_EmployeesProfessionId_Professions]
+GO
+ALTER TABLE [dbo].[Employees]  WITH CHECK ADD  CONSTRAINT [FK_Employees_Positions] FOREIGN KEY([PositionId])
+REFERENCES [dbo].[Positions] ([Id])
+GO
+ALTER TABLE [dbo].[Employees] CHECK CONSTRAINT [FK_Employees_Positions]
+GO
+ALTER TABLE [dbo].[Employees]  WITH CHECK ADD  CONSTRAINT [FK_Employees_SectorId_Sectors] FOREIGN KEY([SectorId])
+REFERENCES [dbo].[Sectors] ([Id])
+GO
+ALTER TABLE [dbo].[Employees] CHECK CONSTRAINT [FK_Employees_SectorId_Sectors]
+GO
+ALTER TABLE [dbo].[IssueAssignments]  WITH CHECK ADD  CONSTRAINT [FK_IssueAssignments_EmployeeId_Employees] FOREIGN KEY([EmployeeId])
+REFERENCES [dbo].[Employees] ([Id])
+GO
+ALTER TABLE [dbo].[IssueAssignments] CHECK CONSTRAINT [FK_IssueAssignments_EmployeeId_Employees]
+GO
+ALTER TABLE [dbo].[IssueAssignments]  WITH CHECK ADD  CONSTRAINT [FK_IssueAssignments_IssueId_Issues] FOREIGN KEY([IssueId])
+REFERENCES [dbo].[Issues] ([Id])
+GO
+ALTER TABLE [dbo].[IssueAssignments] CHECK CONSTRAINT [FK_IssueAssignments_IssueId_Issues]
+GO
+ALTER TABLE [dbo].[Issues]  WITH CHECK ADD  CONSTRAINT [FK_Issues_CreatedById_Users] FOREIGN KEY([CreatedById])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Issues] CHECK CONSTRAINT [FK_Issues_CreatedById_Users]
+GO
+ALTER TABLE [dbo].[Issues]  WITH CHECK ADD  CONSTRAINT [FK_Issues_Deleted_Users] FOREIGN KEY([DeletedById])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Issues] CHECK CONSTRAINT [FK_Issues_Deleted_Users]
+GO
+ALTER TABLE [dbo].[Issues]  WITH CHECK ADD  CONSTRAINT [FK_Issues_ModifiedById_Users] FOREIGN KEY([ModifiedById])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Issues] CHECK CONSTRAINT [FK_Issues_ModifiedById_Users]
+GO
+ALTER TABLE [dbo].[Issues]  WITH CHECK ADD  CONSTRAINT [FK_Issues_PriorityId_Issues] FOREIGN KEY([PeriorityId])
+REFERENCES [dbo].[IssuePriorities] ([Id])
+GO
+ALTER TABLE [dbo].[Issues] CHECK CONSTRAINT [FK_Issues_PriorityId_Issues]
+GO
+ALTER TABLE [dbo].[Issues]  WITH CHECK ADD  CONSTRAINT [FK_Issues_ProjectId_Projects] FOREIGN KEY([ProjectId])
+REFERENCES [dbo].[Projects] ([Id])
+GO
+ALTER TABLE [dbo].[Issues] CHECK CONSTRAINT [FK_Issues_ProjectId_Projects]
+GO
+ALTER TABLE [dbo].[Issues]  WITH CHECK ADD  CONSTRAINT [FK_Issues_StatusId_IssuesStatuses] FOREIGN KEY([StatusId])
+REFERENCES [dbo].[IssueStatuses] ([Id])
+GO
+ALTER TABLE [dbo].[Issues] CHECK CONSTRAINT [FK_Issues_StatusId_IssuesStatuses]
+GO
+ALTER TABLE [dbo].[Issues]  WITH CHECK ADD  CONSTRAINT [FK_Issues_TypeId_IssueTypes] FOREIGN KEY([TypeId])
+REFERENCES [dbo].[IssueTypes] ([Id])
+GO
+ALTER TABLE [dbo].[Issues] CHECK CONSTRAINT [FK_Issues_TypeId_IssueTypes]
+GO
+ALTER TABLE [dbo].[MeetingParticipants]  WITH CHECK ADD  CONSTRAINT [FK_MeetingParticipants_EmployeeId_Employees] FOREIGN KEY([EmployeeId])
+REFERENCES [dbo].[Employees] ([Id])
+GO
+ALTER TABLE [dbo].[MeetingParticipants] CHECK CONSTRAINT [FK_MeetingParticipants_EmployeeId_Employees]
+GO
+ALTER TABLE [dbo].[MeetingParticipants]  WITH CHECK ADD  CONSTRAINT [FK_MeetingParticipants_MeetingId_Meetings] FOREIGN KEY([MeetingId])
+REFERENCES [dbo].[Meetings] ([Id])
+GO
+ALTER TABLE [dbo].[MeetingParticipants] CHECK CONSTRAINT [FK_MeetingParticipants_MeetingId_Meetings]
+GO
+ALTER TABLE [dbo].[Meetings]  WITH CHECK ADD  CONSTRAINT [FK_Meetings_MitigationId_MitigationPlans] FOREIGN KEY([MitigationId])
+REFERENCES [dbo].[MitigationActions] ([Id])
+GO
+ALTER TABLE [dbo].[Meetings] CHECK CONSTRAINT [FK_Meetings_MitigationId_MitigationPlans]
+GO
+ALTER TABLE [dbo].[Notes]  WITH CHECK ADD  CONSTRAINT [FK_Notes_CreatedById_Users] FOREIGN KEY([CreatedById])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Notes] CHECK CONSTRAINT [FK_Notes_CreatedById_Users]
+GO
+ALTER TABLE [dbo].[Notes]  WITH CHECK ADD  CONSTRAINT [FK_Notes_DeletedById_Users] FOREIGN KEY([DeletedById])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Notes] CHECK CONSTRAINT [FK_Notes_DeletedById_Users]
+GO
+ALTER TABLE [dbo].[Notes]  WITH CHECK ADD  CONSTRAINT [FK_Notes_GroupId_Groups] FOREIGN KEY([GroupId])
+REFERENCES [dbo].[NoteGroups] ([Id])
+GO
+ALTER TABLE [dbo].[Notes] CHECK CONSTRAINT [FK_Notes_GroupId_Groups]
+GO
+ALTER TABLE [dbo].[Notes]  WITH CHECK ADD  CONSTRAINT [FK_Notes_ModifiedById_Users] FOREIGN KEY([ModifiedById])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Notes] CHECK CONSTRAINT [FK_Notes_ModifiedById_Users]
+GO
+ALTER TABLE [dbo].[Notifications]  WITH CHECK ADD  CONSTRAINT [FK_Notifications_UserId_Users] FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Notifications] CHECK CONSTRAINT [FK_Notifications_UserId_Users]
+GO
+ALTER TABLE [dbo].[ProjectMembers]  WITH CHECK ADD  CONSTRAINT [FK_ProjectMembers_EmployeeId_Employees] FOREIGN KEY([EmployeeId])
+REFERENCES [dbo].[Employees] ([Id])
+GO
+ALTER TABLE [dbo].[ProjectMembers] CHECK CONSTRAINT [FK_ProjectMembers_EmployeeId_Employees]
+GO
+ALTER TABLE [dbo].[ProjectMembers]  WITH CHECK ADD  CONSTRAINT [FK_ProjectMembers_ProjectId_Projects] FOREIGN KEY([ProjectId])
+REFERENCES [dbo].[Projects] ([Id])
+GO
+ALTER TABLE [dbo].[ProjectMembers] CHECK CONSTRAINT [FK_ProjectMembers_ProjectId_Projects]
+GO
+ALTER TABLE [dbo].[ProjectMembers]  WITH CHECK ADD  CONSTRAINT [FK_ProjectMembers_RoleId_Roles] FOREIGN KEY([RoleId])
+REFERENCES [dbo].[Roles] ([Id])
+GO
+ALTER TABLE [dbo].[ProjectMembers] CHECK CONSTRAINT [FK_ProjectMembers_RoleId_Roles]
+GO
+ALTER TABLE [dbo].[Projects]  WITH CHECK ADD  CONSTRAINT [FK_Projects_ProjectStatusHistoryId_ProjectStatusHistories] FOREIGN KEY([ProjectStatusHistoryId])
+REFERENCES [dbo].[ProjectStatuses] ([Id])
+GO
+ALTER TABLE [dbo].[Projects] CHECK CONSTRAINT [FK_Projects_ProjectStatusHistoryId_ProjectStatusHistories]
+GO
+ALTER TABLE [dbo].[Requirements]  WITH CHECK ADD  CONSTRAINT [FK_Requirements_ProjectId_Projects] FOREIGN KEY([ProjectId])
+REFERENCES [dbo].[Projects] ([Id])
+GO
+ALTER TABLE [dbo].[Requirements] CHECK CONSTRAINT [FK_Requirements_ProjectId_Projects]
+GO
+ALTER TABLE [dbo].[Risks]  WITH CHECK ADD  CONSTRAINT [FK_Risks_MitigationPlanId_MitigationActions] FOREIGN KEY([MitigationActionId])
+REFERENCES [dbo].[MitigationActions] ([Id])
+GO
+ALTER TABLE [dbo].[Risks] CHECK CONSTRAINT [FK_Risks_MitigationPlanId_MitigationActions]
+GO
+ALTER TABLE [dbo].[Risks]  WITH CHECK ADD  CONSTRAINT [FK_Risks_ProjectId_Projects] FOREIGN KEY([ProjectId])
+REFERENCES [dbo].[Projects] ([Id])
+GO
+ALTER TABLE [dbo].[Risks] CHECK CONSTRAINT [FK_Risks_ProjectId_Projects]
+GO
+ALTER TABLE [dbo].[Risks]  WITH CHECK ADD  CONSTRAINT [FK_Risks_RiskImpactLevelId_RiskImpsctLevels] FOREIGN KEY([ImpactLevelId])
+REFERENCES [dbo].[RiskImpactLevels] ([Id])
+GO
+ALTER TABLE [dbo].[Risks] CHECK CONSTRAINT [FK_Risks_RiskImpactLevelId_RiskImpsctLevels]
+GO
+ALTER TABLE [dbo].[RolePermissions]  WITH CHECK ADD  CONSTRAINT [RolePermissions_ModuleId_Modules] FOREIGN KEY([ModuleId])
+REFERENCES [dbo].[Modules] ([Id])
+GO
+ALTER TABLE [dbo].[RolePermissions] CHECK CONSTRAINT [RolePermissions_ModuleId_Modules]
+GO
+ALTER TABLE [dbo].[RolePermissions]  WITH CHECK ADD  CONSTRAINT [RolePermissions_PermissionId_Permissions] FOREIGN KEY([PermissionId])
+REFERENCES [dbo].[Permissions] ([Id])
+GO
+ALTER TABLE [dbo].[RolePermissions] CHECK CONSTRAINT [RolePermissions_PermissionId_Permissions]
+GO
+ALTER TABLE [dbo].[RolePermissions]  WITH CHECK ADD  CONSTRAINT [RolePermissions_RoleId_Roles] FOREIGN KEY([RoleId])
+REFERENCES [dbo].[Roles] ([Id])
+GO
+ALTER TABLE [dbo].[RolePermissions] CHECK CONSTRAINT [RolePermissions_RoleId_Roles]
+GO
+ALTER TABLE [dbo].[TaskAssignments]  WITH CHECK ADD  CONSTRAINT [FK_TaskAssignment_EmployeeId_Employees] FOREIGN KEY([EmployeeId])
+REFERENCES [dbo].[Employees] ([Id])
+GO
+ALTER TABLE [dbo].[TaskAssignments] CHECK CONSTRAINT [FK_TaskAssignment_EmployeeId_Employees]
+GO
+ALTER TABLE [dbo].[TaskAssignments]  WITH CHECK ADD  CONSTRAINT [FK_TaskAssignment_TaskId_Tasks] FOREIGN KEY([TaskId])
+REFERENCES [dbo].[Tasks] ([Id])
+GO
+ALTER TABLE [dbo].[TaskAssignments] CHECK CONSTRAINT [FK_TaskAssignment_TaskId_Tasks]
+GO
+ALTER TABLE [dbo].[TaskComponents]  WITH CHECK ADD  CONSTRAINT [FK_TaskComponents_CreatedById_Users] FOREIGN KEY([CreatedById])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[TaskComponents] CHECK CONSTRAINT [FK_TaskComponents_CreatedById_Users]
+GO
+ALTER TABLE [dbo].[TaskComponents]  WITH CHECK ADD  CONSTRAINT [FK_TaskComponents_TaskId_Tasks] FOREIGN KEY([TaskId])
+REFERENCES [dbo].[Tasks] ([Id])
+GO
+ALTER TABLE [dbo].[TaskComponents] CHECK CONSTRAINT [FK_TaskComponents_TaskId_Tasks]
+GO
+ALTER TABLE [dbo].[UserRoles]  WITH CHECK ADD  CONSTRAINT [FK_UserRoles_RoleId_Roles] FOREIGN KEY([RoleId])
+REFERENCES [dbo].[Roles] ([Id])
+GO
+ALTER TABLE [dbo].[UserRoles] CHECK CONSTRAINT [FK_UserRoles_RoleId_Roles]
+GO
+ALTER TABLE [dbo].[UserRoles]  WITH CHECK ADD  CONSTRAINT [FK_UserRoles_UserId_Users] FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[UserRoles] CHECK CONSTRAINT [FK_UserRoles_UserId_Users]
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD  CONSTRAINT [FK_Users_CreatedById_Users] FOREIGN KEY([Id])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Users] CHECK CONSTRAINT [FK_Users_CreatedById_Users]
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD  CONSTRAINT [FK_Users_EmployeeId_Employees] FOREIGN KEY([EmployeeId])
+REFERENCES [dbo].[Employees] ([Id])
+GO
+ALTER TABLE [dbo].[Users] CHECK CONSTRAINT [FK_Users_EmployeeId_Employees]
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD  CONSTRAINT [FK_Users_UpdatedById_Users] FOREIGN KEY([Id])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Users] CHECK CONSTRAINT [FK_Users_UpdatedById_Users]
+GO
+USE [master]
+GO
+ALTER DATABASE [PMS_Dev] SET  READ_WRITE 
+GO
